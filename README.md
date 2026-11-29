@@ -35,10 +35,3 @@
 - Перевірте знімки екрана карток портфоліо та особисте фото.
 - Перевірте посилання, форми Telegram і вигляд сторінки на різних екранах.
 
-echo "# LepAgency" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/Lepak2009/LepAgency.git
-git push -u origin main# LepAgency
