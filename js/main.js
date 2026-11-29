@@ -1,0 +1,369 @@
+document.documentElement.classList.add("js-ready");
+
+const header = document.getElementById("header");
+const nav = document.getElementById("nav");
+const toggle = document.getElementById("menu-toggle");
+const links = [...document.querySelectorAll(".nav__link")];
+const sections = [...document.querySelectorAll("main section[id]")];
+
+function lightProcessSteps(steps) {
+  if (steps.dataset.animated === "true") return;
+  steps.dataset.animated = "true";
+  steps.classList.add("is-visible");
+  steps.querySelectorAll(".process-step__node").forEach((node, index) => {
+    window.setTimeout(() => node.classList.add("is-lit"), index * 120);
+  });
+}
+
+toggle?.addEventListener("click", () => {
+  const open = nav.classList.toggle("is-open");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+});
+
+const closeMenu = () => {
+  nav?.classList.remove("is-open");
+  toggle?.setAttribute("aria-expanded", "false");
+  toggle?.setAttribute("aria-label", "Відкрити меню");
+};
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href^=\"#\"]");
+  if (link) closeMenu();
+});
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        if (entry.target.matches(".process-steps")) lightProcessSteps(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+);
+
+document.querySelectorAll(".reveal").forEach((el, index) => {
+  el.style.transitionDelay = `${Math.min(index % 6, 5) * 70}ms`;
+  observer.observe(el);
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+    el.classList.add("is-visible");
+    if (el.matches(".process-steps")) lightProcessSteps(el);
+    observer.unobserve(el);
+  }
+});
+
+const setActiveLink = () => {
+  const y = window.scrollY + (header?.offsetHeight || 0) + 16;
+  const currentSection = [...sections].filter((section) => section.offsetTop <= y).pop();
+  const currentIndex = currentSection ? sections.indexOf(currentSection) : 0;
+  const activeSection = sections
+    .slice(0, currentIndex + 1)
+    .reverse()
+    .find((section) => links.some((link) => link.getAttribute("href") === `#${section.id}`));
+  links.forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("href") === `#${activeSection?.id}`);
+  });
+};
+
+window.addEventListener("scroll", setActiveLink, { passive: true });
+setActiveLink();
+
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".portfolio-grid .portfolio-card");
+const loadMoreBtn = document.getElementById("load-more-btn");
+let activeFilter = "all";
+let isExpanded = false;
+
+function applyPortfolioView() {
+  cards.forEach((card) => {
+    const matches = activeFilter === "all" || card.dataset.category === activeFilter;
+    const isExtra = card.dataset.extra === "true";
+    const show = matches && (isExpanded || activeFilter !== "all" || !isExtra);
+    card.classList.toggle("is-hidden", !show);
+  });
+  // кнопка потрібна лише у режимі «Всі»
+  if (loadMoreBtn) loadMoreBtn.parentElement.style.display = activeFilter === "all" ? "" : "none";
+}
+
+filters.forEach((button) => {
+  button.addEventListener("click", () => {
+    filters.forEach((item) => item.classList.remove("is-active"));
+    button.classList.add("is-active");
+    activeFilter = button.dataset.filter;
+    applyPortfolioView();
+  });
+});
+
+loadMoreBtn?.addEventListener("click", () => {
+  isExpanded = !isExpanded;
+  loadMoreBtn.textContent = isExpanded ? "Сховати" : "Показати ще";
+  applyPortfolioView();
+});
+
+applyPortfolioView();
+
+const TELEGRAM_USER = "MaryanLep";
+
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+
+form?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!form.reportValidity()) {
+    if (status) status.textContent = "Перевірте поля форми.";
+    return;
+  }
+
+  const data = new FormData(form);
+  const text = [
+    `Ім’я: ${data.get("name")}`,
+    `Email: ${data.get("email")}`,
+    `Повідомлення: ${data.get("message")}`
+  ].join("\n");
+
+  window.open(`https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  if (status) status.textContent = "Відкриється Telegram, залишиться натиснути «Надіслати».";
+  form.reset();
+});
+
+// Modal functionality
+const websiteData = {
+  landing: {
+    title: "Лендінг",
+    description: "Односторінковий сайт для продажу послуги, товару чи акції. Одна ціль, одна дія клієнта.",
+    price: "від $80",
+    term: "від 1 до 5 днів",
+    features: [
+      "Продумана структура сторінки",
+      "Дизайн і верстка, адаптивна версія для телефона",
+      "Форма заявки",
+      "Наповнення вашими текстами й фото",
+      "Аналіз аудиторії та конкурентів"
+    ]
+  },
+  corporate: {
+    title: "Корпоративний сайт",
+    description: "Сайт компанії з послугами, контактами та блогом. Показує, що вам можна довіряти.",
+    price: "від $130",
+    term: "від 1 до 2 тижнів",
+    features: [
+      "До 8 сторінок",
+      "Проста адмін-панель: самі змінюєте тексти",
+      "Базове SEO",
+      "Форми зв’язку"
+    ]
+  },
+  store: {
+    title: "Інтернет-магазин",
+    description: "Каталог, кошик, оплата й замовлення, щоб продавати онлайн без ручної роботи.",
+    price: "від $400",
+    term: "від 2 до 3 тижнів",
+    features: [
+      "Каталог із фільтрами",
+      "Оплата та доставка",
+      "Особистий кабінет",
+      "Адмін-панель для керування товарами"
+    ]
+  }
+};
+
+const detailsModal = document.getElementById("details-modal");
+const formModal = document.getElementById("form-modal");
+const priceCards = document.querySelectorAll(".price-card");
+const modalTitle = document.getElementById("modal-title");
+const modalDescription = document.getElementById("modal-description");
+const modalTerm = document.getElementById("modal-term");
+const modalPrice = document.getElementById("modal-price");
+const modalFeatures = document.getElementById("modal-features");
+const modalDiscussBtn = document.getElementById("modal-discuss-btn");
+const modalForm = document.getElementById("modal-form");
+const formWebsiteType = document.getElementById("form-website-type");
+const formBudget = document.getElementById("form-budget");
+const otherBudgetLabel = document.getElementById("other-budget-label");
+const formOtherBudget = document.getElementById("form-other-budget");
+
+let currentWebsiteType = "";
+
+const canSpotlight =
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (canSpotlight) {
+  priceCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
+      card.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+    });
+  });
+}
+
+// Open details modal on card click
+priceCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const type = card.dataset.type;
+    if (!type || !websiteData[type]) return;
+
+    currentWebsiteType = type;
+    const data = websiteData[type];
+
+    modalTitle.textContent = data.title;
+    modalDescription.textContent = data.description;
+    modalTerm.textContent = data.term;
+    modalPrice.textContent = data.price;
+    modalFeatures.innerHTML = data.features.map((feature) => `<li>${feature}</li>`).join("");
+
+    openModal(detailsModal);
+  });
+});
+
+// Open form modal on "Обговорити проєкт" button click
+modalDiscussBtn?.addEventListener("click", () => {
+  formWebsiteType.value = websiteData[currentWebsiteType].title;
+  closeModal(detailsModal);
+  openModal(formModal);
+});
+
+// Handle budget dropdown change
+formBudget?.addEventListener("change", () => {
+  if (formBudget.value === "other") {
+    otherBudgetLabel.classList.remove("hidden");
+    formOtherBudget.required = true;
+  } else {
+    otherBudgetLabel.classList.add("hidden");
+    formOtherBudget.required = false;
+    formOtherBudget.value = "";
+  }
+});
+
+// Handle form submission - redirect to Telegram
+modalForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!modalForm.reportValidity()) return;
+
+  const formData = new FormData(modalForm);
+  const name = formData.get("name");
+  const telegram = formData.get("telegram");
+  const websiteType = formData.get("website-type");
+  let budget = formData.get("budget");
+
+  if (budget === "other") {
+    budget = formData.get("other-budget") || "Вкажу інше";
+  }
+  const description = formData.get("description");
+
+  const message = [
+    `Ім’я: ${name}`,
+    `Контакт: ${telegram}`,
+    `Тип сайту: ${websiteType}`,
+    `Бюджет: ${budget}`,
+    `Опис: ${description}`
+  ].join("\n");
+  const telegramUrl = `https://t.me/MaryanLep?text=${encodeURIComponent(message)}`;
+
+  window.open(telegramUrl, "_blank", "noopener");
+  closeModal(formModal);
+  modalForm.reset();
+  formBudget.value = "";
+  otherBudgetLabel.classList.add("hidden");
+});
+
+// Modal open/close functions
+function openModal(modal) {
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(modal) {
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+// Close modal on overlay click or close button
+document.querySelectorAll("[data-close-modal]").forEach((element) => {
+  element.addEventListener("click", (event) => {
+    const modal = event.target.closest(".modal");
+    if (modal) closeModal(modal);
+  });
+});
+
+// Close modal on Escape key
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    document.querySelectorAll(".modal[aria-hidden=\"false\"]").forEach((modal) => {
+      closeModal(modal);
+    });
+  }
+});
+
+const allowFancy =
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (allowFancy) {
+// Parallax scrolling effect
+const bgGlows = document.querySelectorAll(".bg-glow");
+const bgGrid = document.querySelector(".bg-grid");
+
+window.addEventListener("scroll", () => {
+  const scrollY = window.scrollY;
+
+  bgGlows.forEach((glow, index) => {
+    const speed = 0.3 + (index * 0.1);
+    glow.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+
+  if (bgGrid) {
+    bgGrid.style.transform = `translateY(${scrollY * 0.15}px)`;
+  }
+}, { passive: true });
+
+// Cursor trail effect
+const cursorTrail = document.createElement("div");
+cursorTrail.className = "cursor-trail";
+document.body.appendChild(cursorTrail);
+
+const cursorDot = document.createElement("div");
+cursorDot.className = "cursor-trail-dot";
+document.body.appendChild(cursorDot);
+
+let mouseX = 0, mouseY = 0;
+let trailX = 0, trailY = 0;
+let dotX = 0, dotY = 0;
+
+document.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorTrail.classList.add("active");
+});
+
+document.addEventListener("mouseleave", () => {
+  cursorTrail.classList.remove("active");
+});
+
+function animateCursor() {
+  trailX += (mouseX - trailX) * 0.1;
+  trailY += (mouseY - trailY) * 0.1;
+  dotX += (mouseX - dotX) * 0.2;
+  dotY += (mouseY - dotY) * 0.2;
+
+  cursorTrail.style.left = `${trailX - 10}px`;
+  cursorTrail.style.top = `${trailY - 10}px`;
+  cursorDot.style.left = `${dotX - 4}px`;
+  cursorDot.style.top = `${dotY - 4}px`;
+
+  requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+}
+
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

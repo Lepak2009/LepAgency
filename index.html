@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Розробляю лендінги, корпоративні сайти та інтернет-магазини для бізнесу. Вартість — від $80.">
+  <title>LepStudio — розробка сайтів для бізнесу</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LepStudio — розробка сайтів для бізнесу">
+  <meta property="og:description" content="Лендінги, корпоративні сайти та інтернет-магазини для бізнесу.">
+  <meta property="og:image" content="">
+  <!-- TODO: після публікації вказати повну адресу сайту для og:image -->
+  <link rel="canonical" href="">
+  <!-- TODO: після публікації вказати повну адресу сайту для canonical -->
+  <link rel="icon" type="image/webp" href="img/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo" aria-label="На головну">
+        <div class="logo_mein">
+          <img src="img/logo.webp" alt="LepStudio" width="500" height="121">
+        </div>
+      </a>
+      <nav class="nav" id="nav" aria-label="Головна навігація">
+        <a href="#hero" class="nav__link is-active">Головна</a>
+        <a href="#portfolio" class="nav__link">Портфоліо</a>
+        <a href="#pricing" class="nav__link">Ціни</a>
+        <a href="#process" class="nav__link">Процес</a>
+        <a href="#contacts" class="nav__link">Контакти</a>
+        <a href="#about" class="nav__link">Про мене</a>
+      </nav>
+      <a href="#contacts" class="btn btn--sm header__cta">Зв’язатися</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Відкрити меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow reveal">Розробка сайтів · WordPress · Під ключ</p>
+        <h1 class="hero__title reveal">Сайти, які приводять клієнтів вашому бізнесу</h1>
+        <p class="hero__subtitle reveal">Розробляю лендінги, корпоративні сайти та інтернет-магазини від ідеї до запуску. Швидкі, зручні на телефоні, готові до SEO.</p>
+        <div class="hero__actions reveal">
+          <a href="#contacts" class="btn btn--primary">Обговорити проєкт</a>
+          <a href="#portfolio" class="btn btn--ghost">Дивитися роботи</a>
+        </div>
+        <p class="hero__trust reveal">3 роки досвіду · відповідаю протягом кількох годин</p>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Портфоліо</p>
+          <h2>Приклади сайтів</h2>
+          <p class="section__lead">Сайти різних ніш: інтер’єри, одяг, ювелірні прикраси, ресторани. Натисніть на картку, щоб переглянути сайт.</p>
+        </div>
+        <div class="filters reveal" role="tablist" aria-label="Фільтр сайтів">
+          <button class="filter is-active" type="button" data-filter="all">Всі</button>
+          <button class="filter" type="button" data-filter="sites">Сайти</button>
+          <button class="filter" type="button" data-filter="shops">Магазини</button>
+        </div>
+        <!-- Щоб додати приклад, замініть адресу картки, зображення, alt-текст, назву та тип сайту. -->
+        <div class="portfolio-grid" id="portfolio-grid">
+          <a href="https://kmdesignlab.com" class="portfolio-card reveal" data-category="sites" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/projeckt1.webp" alt="Сайт KM Design Lab" width="1200" height="567" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>KM Design Lab</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://mocko-est2018.com/" class="portfolio-card reveal" data-category="shops" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project2.webp" alt="Магазин Mocko" width="1200" height="564" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Mocko</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://lightset.ua" class="portfolio-card reveal" data-category="shops" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project3.webp" alt="Магазин Lightset" width="1200" height="463" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Lightset</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://www.kokosinteriors.com/" class="portfolio-card reveal" data-category="sites" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project4.webp" alt="Сайт Kokos Interiors" width="1200" height="563" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Kokos Interiors</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://lvinteriors.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project5.webp" alt="Сайт LV Interiors" width="1200" height="566" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>LV Interiors</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://agni.net.ua/" class="portfolio-card reveal" data-extra="true" data-category="shops" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project8.webp" alt="Магазин Agni" width="1200" height="565" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Agni</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://szkocka.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project9.webp" alt="Сайт Szkocka" width="1200" height="544" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Szkocka</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://restaurants.emilyresort.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project10.webp" alt="Сайт Emily Resort" width="1200" height="560" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Emily Resort</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+          <a href="https://maryline.ua/" class="portfolio-card reveal" data-extra="true" data-category="shops" target="_blank" rel="noopener noreferrer">
+            <div class="portfolio-card__media"><img src="img/project7.webp" alt="Магазин Maryline" width="1200" height="566" loading="lazy" decoding="async"></div>
+            <div class="portfolio-card__overlay"></div>
+            <div class="portfolio-card__body"><h3>Maryline</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
+          </a>
+        </div>
+        <div class="portfolio__actions"><button class="btn btn--load-more" id="load-more-btn" type="button">Показати ще</button></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Пакети послуг</p>
+          <h2>Рішення для вашого бізнесу</h2>
+          <p class="section__lead">Ціни орієнтовні. Точну вартість назву після короткого брифу, зазвичай це 15–20 хвилин розмови.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal" data-type="landing">
+            <span class="price-card__tag">Для старту</span>
+            <h3>Лендінг</h3>
+            <p class="price-card__desc">Односторінковий сайт для продажу послуги, товару чи акції. Одна ціль, одна дія клієнта.</p>
+            <p class="price"><span>від</span> $80</p>
+            <p class="price-card__term"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>від 1 до 5 днів</p>
+            <ul><li>Продумана структура сторінки</li><li>Дизайн і верстка, адаптивна версія для телефона</li><li>Форма заявки</li><li>Наповнення вашими текстами й фото</li><li>Аналіз аудиторії та конкурентів</li></ul>
+            <button class="btn btn--ghost price-card__cta" type="button">Детальніше</button>
+          </article>
+          <article class="price-card price-card--featured reveal" data-type="corporate">
+            <p class="price-card__badge">Найпопулярніше</p>
+            <span class="price-card__tag">Для компаній</span>
+            <h3>Корпоративний сайт</h3>
+            <p class="price-card__desc">Сайт компанії з послугами, контактами та блогом. Показує, що вам можна довіряти.</p>
+            <p class="price"><span>від</span> $130</p>
+            <p class="price-card__term"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>від 1 до 2 тижнів</p>
+            <ul><li>До 8 сторінок</li><li>Проста адмін-панель: самі змінюєте тексти</li><li>Базове SEO</li><li>Форми зв’язку</li></ul>
+            <button class="btn btn--ghost price-card__cta" type="button">Детальніше</button>
+          </article>
+          <article class="price-card reveal" data-type="store">
+            <span class="price-card__tag">Для продажів</span>
+            <h3>Інтернет-магазин</h3>
+            <p class="price-card__desc">Каталог, кошик, оплата й замовлення, щоб продавати онлайн без ручної роботи.</p>
+            <p class="price"><span>від</span> $400</p>
+            <p class="price-card__term"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>від 2 до 3 тижнів</p>
+            <ul><li>Каталог із фільтрами</li><li>Оплата та доставка</li><li>Особистий кабінет</li><li>Адмін-панель для керування товарами</li></ul>
+            <button class="btn btn--ghost price-card__cta" type="button">Детальніше</button>
+          </article>
+        </div>
+        <div class="pricing-note">
+          <div class="pricing-note__item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M5 16h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>14 днів безкоштовних правок після запуску</p></div>
+          <div class="pricing-note__item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>Домен і хостинг ви оформлюєте на себе, а я допомагаю з вибором тарифу й налаштуванням</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Процес</p>
+          <h2>Як я працюю</h2>
+          <p class="section__lead">П’ять зрозумілих етапів від першої розмови до запуску й підтримки.</p>
+        </div>
+        <ol class="process-steps reveal">
+          <li class="process-step reveal"><span class="process-step__node">1</span><div class="process-step__body"><h3>Бриф</h3><p>Короткий дзвінок або листування: ціль, аудиторія, приклади, що подобається.</p></div></li>
+          <li class="process-step reveal"><span class="process-step__node">2</span><div class="process-step__body"><h3>Структура та дизайн</h3><p>Показую прототип, правимо до затвердження.</p></div></li>
+          <li class="process-step reveal"><span class="process-step__node">3</span><div class="process-step__body"><h3>Розробка</h3><p>Верстка, адаптив, підключення форм і CMS.</p></div></li>
+          <li class="process-step reveal"><span class="process-step__node">4</span><div class="process-step__body"><h3>Тестування й запуск</h3><p>Перевіряю на телефонах і в різних браузерах, налаштовую домен.</p></div></li>
+          <li class="process-step reveal"><span class="process-step__node">5</span><div class="process-step__body"><h3>Підтримка</h3><p>Допомагаю після запуску: правки, оновлення, навчання користуванню сайтом.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq">
+      <div class="container faq">
+        <div class="faq__aside reveal">
+          <p class="eyebrow">Питання</p>
+          <h2>Часті запитання</h2>
+          <p class="section__lead">Відповіді на те, що клієнти питають найчастіше.</p>
+          <div class="faq__cta"><h3>Не знайшли відповідь?</h3><a href="https://t.me/MaryanLep" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">Написати в Telegram</a></div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" name="faq" open><summary><span class="faq-item__num">01</span><span>Скільки коштує сайт?</span></summary><div class="faq-item__answer"><p>Залежить від обсягу. Орієнтир є в пакетах вище, точну суму називаю після брифу.</p></div></details>
+          <details class="faq-item reveal" name="faq"><summary><span class="faq-item__num">02</span><span>Що потрібно від мене?</span></summary><div class="faq-item__answer"><p>Короткий опис бізнесу, тексти й фото (або допоможу з ними), приклади сайтів, які подобаються.</p></div></details>
+          <details class="faq-item reveal" name="faq"><summary><span class="faq-item__num">03</span><span>Хто оплачує домен і хостинг?</span></summary><div class="faq-item__answer"><p>Домен і хостинг ви оформлюєте на себе, тому сайт завжди належить вам. Я допомагаю вибрати тариф і все налаштувати.</p></div></details>
+          <details class="faq-item reveal" name="faq"><summary><span class="faq-item__num">04</span><span>Чи можна вносити правки після запуску?</span></summary><div class="faq-item__answer"><p>Так. Протягом 14 днів після запуску правки безкоштовні. Далі за домовленістю.</p></div></details>
+          <details class="faq-item reveal" name="faq"><summary><span class="faq-item__num">05</span><span>Чи буде сайт зручним на телефоні?</span></summary><div class="faq-item__answer"><p>Так, усі сайти адаптивні.</p></div></details>
+          <details class="faq-item reveal" name="faq"><summary><span class="faq-item__num">06</span><span>Чи зможу я сам змінювати тексти?</span></summary><div class="faq-item__answer"><p>Так, зроблю просту адмін-панель і покажу, як нею користуватися.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner"><h2 id="cta-title" class="reveal">Готові обговорити свій сайт?</h2><p class="section__lead reveal">Напишіть мені в Telegram, відповім і запропоную рішення.</p><a href="https://t.me/MaryanLep" class="btn btn--primary reveal" target="_blank" rel="noopener noreferrer">Написати</a></div>
+    </section>
+
+    <section class="section section--alt" id="contacts">
+      <div class="container contacts">
+        <div class="contacts__info">
+          <p class="eyebrow reveal">Напишіть мені</p>
+          <h2 class="reveal">Розкажіть про свій проєкт</h2>
+          <p class="section__lead reveal">Опишіть завдання в кількох реченнях, і я запропоную формат, строки та бюджет. Перша консультація безкоштовна. Відповідаю протягом кількох годин.</p>
+          <ul class="contact-list reveal"><li><span>Email</span><a href="mailto:maryanlepak122@gmail.com">maryanlepak122@gmail.com</a></li><li><span>Telegram</span><a href="https://t.me/MaryanLep" target="_blank" rel="noopener noreferrer">@MaryanLep</a></li></ul>
+          <div class="socials reveal" aria-label="Соціальні мережі">
+            <a href="https://www.instagram.com/lepak_mar" class="social" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2ZM17.4 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg></a>
+            <a href="https://t.me/MaryanLep" class="social" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.6 4.2 3.8 10.6c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.2c.2.6.1.8.8.8.4 0 .6-.2.8-.4l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3-14.2c.3-1.2-.4-1.8-1.6-1.4ZM8.9 13.3l8.8-5.5c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.9-4.3Z"/></svg></a>
+          </div>
+        </div>
+        <form class="form reveal" id="contact-form" novalidate>
+          <label>Ім’я<input type="text" name="name" autocomplete="name" required placeholder="Як до вас звертатися"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required placeholder="your@email.com"></label>
+          <label>Повідомлення<textarea name="message" rows="5" required placeholder="Коротко про проєкт"></textarea></label>
+          <button class="btn btn--primary" type="submit">Надіслати запит</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite">Відкриється Telegram, залишиться натиснути «Надіслати».</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__photo reveal"><div class="photo-slot"><img src="img/photo.webp" alt="Мар’ян Лепак — веб-розробник" width="687" height="887" loading="lazy" decoding="async"></div></div>
+        <div class="about__content">
+          <p class="eyebrow reveal">Хто я</p>
+          <h2 class="reveal">Привіт, я Мар’ян</h2>
+          <div class="about__text reveal">
+            <p>Створюю сайти для бізнесу: від лендінгу до інтернет-магазину. Працюю з HTML, CSS, JavaScript та WordPress. Понад 3 роки створюю нові сайти й доопрацьовую наявні.</p>
+            <p>Для мене сайт не картинка, а інструмент: він має приводити заявки й продажі. Тому перед стартом я з’ясовую, чим займається ваш бізнес і хто ваші клієнти.</p>
+            <p>Можу допомогти: зробити сайт з нуля, переробити застарілий, виправити помилки на готовому, прискорити сайт.</p>
+          </div>
+          <div class="skills-groups reveal">
+            <div class="skills-group"><p class="skills-group__title">Розробка</p><div class="skills"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Адаптивна верстка</span><span class="skill">Анімації</span></div></div>
+            <div class="skills-group"><p class="skills-group__title">WordPress</p><div class="skills"><span class="skill">WooCommerce</span><span class="skill">Elementor</span><span class="skill">Власні теми</span><span class="skill">ACF</span></div></div>
+            <div class="skills-group"><p class="skills-group__title">Додатково</p><div class="skills"><span class="skill">UI/UX</span><span class="skill">SEO-основи</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="logo"><div class="logo_mein"><img src="img/logo.webp" alt="LepStudio" width="500" height="121"></div></a>
+      <p class="footer__copy">© <span id="year">2026</span> Мар’ян Лепак</p>
+      <div class="socials socials--sm">
+        <a href="https://www.instagram.com/lepak_mar" class="social" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2ZM17.4 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg></a>
+        <a href="https://t.me/MaryanLep" class="social" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.6 4.2 3.8 10.6c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.2c.2.6.1.8.8.8.4 0 .6-.2.8-.4l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3-14.2c.3-1.2-.4-1.8-1.6-1.4ZM8.9 13.3l8.8-5.5c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.9-4.3Z"/></svg></a>
+      </div>
+    </div>
+    <a href="https://t.me/MaryanLep" class="floating-telegram" target="_blank" rel="noopener noreferrer" aria-label="Написати в Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.6 4.2 3.8 10.6c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.2c.2.6.1.8.8.8.4 0 .6-.2.8-.4l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3-14.2c.3-1.2-.4-1.8-1.6-1.4ZM8.9 13.3l8.8-5.5c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.9-4.3Z"/></svg>
+    </a>
+  </footer>
+
+  <div class="modal modal--details" id="details-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__overlay" tabindex="-1" data-close-modal></div>
+    <div class="modal__container">
+      <button class="modal__close" aria-label="Закрити" data-close-modal><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="modal__content">
+        <p class="modal__label">Послуга</p>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__description" id="modal-description"></p>
+        <div class="modal__info">
+          <div class="modal__info-item"><span class="modal__info-label">Строк</span><span class="modal__info-value" id="modal-term"></span></div>
+          <div class="modal__info-item"><span class="modal__info-label">Вартість</span><span class="modal__info-value" id="modal-price"></span></div>
+        </div>
+        <div class="modal__features"><h3>Що входить</h3><ul id="modal-features"></ul></div>
+        <button class="btn btn--primary modal__cta" id="modal-discuss-btn" type="button">Обговорити проєкт</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--form" id="form-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__overlay" tabindex="-1" data-close-modal></div>
+    <div class="modal__container">
+      <button class="modal__close" aria-label="Закрити" data-close-modal><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="modal__content">
+        <h2 class="modal__title">Обговорити проєкт</h2>
+        <form class="modal-form" id="modal-form" novalidate>
+          <label>Як до вас звертатися<input type="text" name="name" required placeholder="Ваше ім’я"></label>
+          <label>Telegram / телефон / email<input type="text" name="telegram" required placeholder="@username, телефон або email"></label>
+          <label>Тип сайту<input type="text" name="website-type" id="form-website-type" readonly></label>
+          <label>Бюджет
+            <select name="budget" id="form-budget" required>
+              <option value="">Оберіть бюджет</option>
+              <option value="До $130">До $130</option>
+              <option value="$130–400">$130–400</option>
+              <option value="Понад $400">Понад $400</option>
+              <option value="other">Вкажу інше</option>
+            </select>
+          </label>
+          <label class="form__other-budget hidden" id="other-budget-label">Ваш бюджет<input type="text" name="other-budget" id="form-other-budget" placeholder="Введіть ваш бюджет"></label>
+          <label>Коротко про завдання<textarea name="description" rows="4" required placeholder="Опишіть проєкт, строки та приклади..."></textarea></label>
+          <button class="btn btn--primary" type="submit">Надіслати заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Скільки коштує сайт?","acceptedAnswer":{"@type":"Answer","text":"Залежить від обсягу. Орієнтир є в пакетах вище, точну суму називаю після брифу."}},
+      {"@type":"Question","name":"Що потрібно від мене?","acceptedAnswer":{"@type":"Answer","text":"Короткий опис бізнесу, тексти й фото (або допоможу з ними), приклади сайтів, які подобаються."}},
+      {"@type":"Question","name":"Хто оплачує домен і хостинг?","acceptedAnswer":{"@type":"Answer","text":"Домен і хостинг ви оформлюєте на себе, тому сайт завжди належить вам. Я допомагаю вибрати тариф і все налаштувати."}},
+      {"@type":"Question","name":"Чи можна вносити правки після запуску?","acceptedAnswer":{"@type":"Answer","text":"Так. Протягом 14 днів після запуску правки безкоштовні. Далі за домовленістю."}},
+      {"@type":"Question","name":"Чи буде сайт зручним на телефоні?","acceptedAnswer":{"@type":"Answer","text":"Так, усі сайти адаптивні."}},
+      {"@type":"Question","name":"Чи зможу я сам змінювати тексти?","acceptedAnswer":{"@type":"Answer","text":"Так, зроблю просту адмін-панель і покажу, як нею користуватися."}}
+    ]
+  }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
