@@ -11,5 +11,5 @@ git push -u origin main# LepAgency
 push:
 
 git add .
-git commit -m "опис" 
+git commit -m "фото" 
 git push.
