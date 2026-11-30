@@ -90,24 +90,76 @@ setActiveLink();
 const filters = document.querySelectorAll(".filter");
 const cards = document.querySelectorAll(".portfolio-grid .portfolio-card");
 const loadMoreBtn = document.getElementById("load-more-btn");
+const portfolioGrid = document.getElementById("portfolio-grid");
+const portfolioCounter = document.getElementById("portfolio-counter");
+const mobilePortfolioMedia = window.matchMedia("(max-width: 768px)");
 let activeFilter = "all";
 let isExpanded = false;
+
+let counterFrame = 0;
+
+function updatePortfolioCounter() {
+  if (!mobilePortfolioMedia.matches || !portfolioGrid || !portfolioCounter) return;
+
+  const visibleCards = [...cards].filter((card) => !card.classList.contains("is-hidden"));
+  if (!visibleCards.length) {
+    portfolioCounter.textContent = "";
+    return;
+  }
+
+  const gridCenter = portfolioGrid.getBoundingClientRect().left + portfolioGrid.clientWidth / 2;
+  let closestIndex = 0;
+  let closestDistance = Infinity;
+
+  visibleCards.forEach((card, index) => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - gridCenter);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  portfolioCounter.textContent = `${closestIndex + 1} / ${visibleCards.length}`;
+}
+
+function queuePortfolioCounterUpdate() {
+  if (counterFrame) cancelAnimationFrame(counterFrame);
+  counterFrame = requestAnimationFrame(() => {
+    counterFrame = 0;
+    updatePortfolioCounter();
+  });
+}
 
 function applyPortfolioView() {
   cards.forEach((card) => {
     const matches = activeFilter === "all" || card.dataset.category === activeFilter;
     const isExtra = card.dataset.extra === "true";
-    const show = matches && (isExpanded || activeFilter !== "all" || !isExtra);
+    const show = matches && (
+      mobilePortfolioMedia.matches ||
+      isExpanded ||
+      activeFilter !== "all" ||
+      !isExtra
+    );
     card.classList.toggle("is-hidden", !show);
   });
-  // кнопка потрібна лише у режимі «Всі»
-  if (loadMoreBtn) loadMoreBtn.parentElement.style.display = activeFilter === "all" ? "" : "none";
+
+  if (loadMoreBtn) {
+    const showLoadMore = activeFilter === "all" && !mobilePortfolioMedia.matches;
+    loadMoreBtn.parentElement.classList.toggle("is-hidden", !showLoadMore);
+  }
+
+  if (mobilePortfolioMedia.matches) {
+    portfolioGrid?.scrollTo({ left: 0 });
+  }
+  queuePortfolioCounterUpdate();
 }
 
 filters.forEach((button) => {
   button.addEventListener("click", () => {
     filters.forEach((item) => item.classList.remove("is-active"));
     button.classList.add("is-active");
+    filters.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
     activeFilter = button.dataset.filter;
     applyPortfolioView();
   });
@@ -118,6 +170,9 @@ loadMoreBtn?.addEventListener("click", () => {
   loadMoreBtn.textContent = isExpanded ? "Сховати" : "Показати ще";
   applyPortfolioView();
 });
+
+portfolioGrid?.addEventListener("scroll", queuePortfolioCounterUpdate, { passive: true });
+mobilePortfolioMedia.addEventListener("change", applyPortfolioView);
 
 applyPortfolioView();
 

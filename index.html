@@ -64,61 +64,91 @@
         <div class="section__head reveal">
           <p class="eyebrow">Портфоліо</p>
           <h2>Приклади сайтів</h2>
-          <p class="section__lead">Сайти різних ніш: інтер’єри, одяг, ювелірні прикраси, ресторани. Натисніть на картку, щоб переглянути сайт.</p>
+          <p class="section__lead">Сайти різних ніш: нерухомість, інтер’єри, магазини, відпочинок і бізнес.</p>
         </div>
         <div class="filters reveal" role="tablist" aria-label="Фільтр сайтів">
-          <button class="filter is-active" type="button" data-filter="all">Всі</button>
-          <button class="filter" type="button" data-filter="sites">Сайти</button>
-          <button class="filter" type="button" data-filter="shops">Магазини</button>
+            <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">Всі</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="realty">Нерухомість</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="interiors">Інтер’єри</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="shops">Магазини</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="hospitality">Ресторани й відпочинок</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="business">Сервіси та бізнес</button>
         </div>
-        <!-- Щоб додати приклад, замініть адресу картки, зображення, alt-текст, назву та тип сайту. -->
         <div class="portfolio-grid" id="portfolio-grid">
-          <a href="https://kmdesignlab.com" class="portfolio-card reveal" data-category="sites" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/projeckt1.webp" alt="Сайт KM Design Lab" width="1200" height="567" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>KM Design Lab</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://mocko-est2018.com/" class="portfolio-card reveal" data-category="shops" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project2.webp" alt="Магазин Mocko" width="1200" height="564" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Mocko</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://lightset.ua" class="portfolio-card reveal" data-category="shops" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project3.webp" alt="Магазин Lightset" width="1200" height="463" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Lightset</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://www.kokosinteriors.com/" class="portfolio-card reveal" data-category="sites" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project4.webp" alt="Сайт Kokos Interiors" width="1200" height="563" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Kokos Interiors</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://lvinteriors.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project5.webp" alt="Сайт LV Interiors" width="1200" height="566" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>LV Interiors</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://agni.net.ua/" class="portfolio-card reveal" data-extra="true" data-category="shops" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project8.webp" alt="Магазин Agni" width="1200" height="565" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Agni</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://szkocka.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project9.webp" alt="Сайт Szkocka" width="1200" height="544" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Szkocka</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://restaurants.emilyresort.com.ua/" class="portfolio-card reveal" data-extra="true" data-category="sites" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project10.webp" alt="Сайт Emily Resort" width="1200" height="560" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Emily Resort</h3><p class="portfolio-card__role">Сайт</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
-          <a href="https://maryline.ua/" class="portfolio-card reveal" data-extra="true" data-category="shops" target="_blank" rel="noopener noreferrer">
-            <div class="portfolio-card__media"><img src="img/project7.webp" alt="Магазин Maryline" width="1200" height="566" loading="lazy" decoding="async"></div>
-            <div class="portfolio-card__overlay"></div>
-            <div class="portfolio-card__body"><h3>Maryline</h3><p class="portfolio-card__role">Магазин</p><span class="portfolio-card__link">Перейти на сайт</span></div>
-          </a>
+            <article class="portfolio-card reveal" data-category="business">
+              <div class="portfolio-card__media"><img src="img/strum.webp" alt="Головна сторінка сайту Strum" width="1200" height="750" loading="eager" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Фінтех</span><h3>Strum</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://www.strum.capital/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Strum (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-category="realty">
+              <div class="portfolio-card__media"><img src="img/vertical.webp" alt="Головна сторінка сайту Vertical" width="1200" height="750" loading="eager" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Нерухомість</span><h3>Vertical</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://vertical.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Vertical (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-category="business">
+              <div class="portfolio-card__media"><img src="img/shevchuk-education.webp" alt="Головна сторінка сайту Shevchuk Education" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Освіта</span><h3>Shevchuk Education</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://www.shevchuk.education/design" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Shevchuk Education (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-category="shops">
+              <div class="portfolio-card__media"><img src="img/project2.webp" alt="Головна сторінка магазину Mocko" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Магазин</span><h3>Mocko</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://mocko-est2018.com/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Mocko (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-category="hospitality">
+              <div class="portfolio-card__media"><img src="img/tibarvy.webp" alt="Головна сторінка сайту Tibarvy" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Відпочинок</span><h3>Tibarvy</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://tibarvy.com/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Tibarvy (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-category="business">
+              <div class="portfolio-card__media"><img src="img/mvp-logistics.webp" alt="Головна сторінка сайту MVP Logistics" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Логістика</span><h3>MVP Logistics</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://mvplogistics.eu/uk/main/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт MVP Logistics (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="realty">
+              <div class="portfolio-card__media"><img src="img/the-one.webp" alt="Головна сторінка сайту The One" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Нерухомість</span><h3>The One</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://the-one.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт The One (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="realty">
+              <div class="portfolio-card__media"><img src="img/residence-estate.webp" alt="Головна сторінка сайту Residence Estate" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Нерухомість</span><h3>Residence Estate</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://residenceestate.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Residence Estate (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="interiors">
+              <div class="portfolio-card__media"><img src="img/projeckt1.webp" alt="Головна сторінка сайту KM Design Lab" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Інтер’єри</span><h3>KM Design Lab</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://kmdesignlab.com" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт KM Design Lab (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="interiors">
+              <div class="portfolio-card__media"><img src="img/project4.webp" alt="Головна сторінка сайту Kokos Interiors" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Інтер’єри</span><h3>Kokos Interiors</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://www.kokosinteriors.com/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Kokos Interiors (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="interiors">
+              <div class="portfolio-card__media"><img src="img/project5.webp" alt="Головна сторінка сайту LV Interiors" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Інтер’єри</span><h3>LV Interiors</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://lvinteriors.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт LV Interiors (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="shops">
+              <div class="portfolio-card__media"><img src="img/project3.webp" alt="Головна сторінка магазину Lightset" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Магазин</span><h3>Lightset</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://lightset.ua" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Lightset (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="shops">
+              <div class="portfolio-card__media"><img src="img/project8.webp" alt="Головна сторінка магазину Agni" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Магазин</span><h3>Agni</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://agni.net.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Agni (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="shops">
+              <div class="portfolio-card__media"><img src="img/project7.webp" alt="Головна сторінка магазину Maryline" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Магазин</span><h3>Maryline</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://maryline.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Maryline (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="shops">
+              <div class="portfolio-card__media"><img src="img/cupage.webp" alt="Головна сторінка магазину Cupage" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Магазин</span><h3>Cupage</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://cupage.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Cupage (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="hospitality">
+              <div class="portfolio-card__media"><img src="img/project9.webp" alt="Головна сторінка ресторану Szkocka" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Ресторан</span><h3>Szkocka</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://szkocka.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Szkocka (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="hospitality">
+              <div class="portfolio-card__media"><img src="img/project10.webp" alt="Головна сторінка ресторану Emily Resort" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Ресторан</span><h3>Emily Resort</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://restaurants.emilyresort.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Emily Resort (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
+            <article class="portfolio-card reveal" data-extra="true" data-category="business">
+              <div class="portfolio-card__media"><img src="img/vesnianka.webp" alt="Головна сторінка студії Vesnianka" width="1200" height="750" loading="lazy" decoding="async"></div>
+              <div class="portfolio-card__body"><span class="portfolio-card__niche">Фото/відео</span><h3>Vesnianka</h3><ul class="portfolio-card__roles" aria-label="Моя роль у проєкті"><li>Верстка</li><li>Адаптив</li></ul><a class="btn btn--ghost btn--sm portfolio-card__cta" href="https://vesnianka.com.ua/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити сайт Vesnianka (нова вкладка)">Відкрити сайт <span aria-hidden="true">↗</span></a></div>
+            </article><!-- TODO: уточнити роль і додати відгук -->
         </div>
+          <p class="portfolio__counter" id="portfolio-counter" aria-live="polite"></p>
         <div class="portfolio__actions"><button class="btn btn--load-more" id="load-more-btn" type="button">Показати ще</button></div>
       </div>
     </section>
