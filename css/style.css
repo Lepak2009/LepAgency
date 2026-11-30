@@ -233,6 +233,41 @@ textarea {
   text-transform: uppercase;
 }
 
+.hero__eyebrow {
+  max-width: calc(100vw - 40px);
+  padding-inline: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.hero__eyebrow__viewport {
+  display: block;
+  width: 300px;
+  max-width: calc(100vw - 68px);
+  overflow: hidden;
+}
+
+.hero__eyebrow__track {
+  display: flex;
+  width: max-content;
+  animation: hero-eyebrow-marquee 10s linear infinite;
+  will-change: transform;
+}
+
+.hero__eyebrow__track > span {
+  flex: 0 0 auto;
+  padding-right: 32px;
+}
+
+@keyframes hero-eyebrow-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .hero__title,
 h2,
 h3 {
@@ -2003,6 +2038,10 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero__eyebrow__track {
+    animation: none;
   }
 
   .portfolio-card:hover {
