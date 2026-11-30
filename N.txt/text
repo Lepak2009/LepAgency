@@ -11,5 +11,5 @@ git push -u origin main# LepAgency
 push:
 
 git add .
-git commit -m "підключення бота" 
+git commit -m "переробка робіт" 
 git push
