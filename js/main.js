@@ -92,7 +92,9 @@ const cards = document.querySelectorAll(".portfolio-grid .portfolio-card");
 const loadMoreBtn = document.getElementById("load-more-btn");
 const portfolioGrid = document.getElementById("portfolio-grid");
 const portfolioCounter = document.getElementById("portfolio-counter");
+const portfolioSection = document.getElementById("portfolio");
 const mobilePortfolioMedia = window.matchMedia("(max-width: 768px)");
+const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeFilter = "all";
 let isExpanded = false;
 
@@ -131,6 +133,18 @@ function queuePortfolioCounterUpdate() {
   });
 }
 
+function scrollPortfolioToStartIfAboveView() {
+  if (!portfolioSection) return;
+  const sectionTop = portfolioSection.getBoundingClientRect().top;
+  const headerBottom = header?.offsetHeight || 0;
+  if (sectionTop < headerBottom) {
+    portfolioSection.scrollIntoView({
+      behavior: reducedMotionMedia.matches ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+}
+
 function applyPortfolioView() {
   cards.forEach((card) => {
     const matches = activeFilter === "all" || card.dataset.category === activeFilter;
@@ -162,6 +176,7 @@ filters.forEach((button) => {
     filters.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
     activeFilter = button.dataset.filter;
     applyPortfolioView();
+    requestAnimationFrame(scrollPortfolioToStartIfAboveView);
   });
 });
 
@@ -169,6 +184,9 @@ loadMoreBtn?.addEventListener("click", () => {
   isExpanded = !isExpanded;
   loadMoreBtn.textContent = isExpanded ? "Сховати" : "Показати ще";
   applyPortfolioView();
+  if (!isExpanded) {
+    requestAnimationFrame(scrollPortfolioToStartIfAboveView);
+  }
 });
 
 portfolioGrid?.addEventListener("scroll", queuePortfolioCounterUpdate, { passive: true });

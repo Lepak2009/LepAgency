@@ -432,6 +432,10 @@ h2 {
   white-space: nowrap;
 }
 
+#portfolio {
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+
 .filters::-webkit-scrollbar {
   display: none;
 }
@@ -464,24 +468,21 @@ h2 {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  perspective: 1000px;
 }
 
 .portfolio-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
+  min-height: 0;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-card);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset, 0 0 20px rgba(46, 230, 214, 0.1);
-  overflow: hidden;
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
-  text-decoration: none;
-  color: inherit;
-  min-height: 420px;
 }
 
 .portfolio-card:hover {
@@ -536,24 +537,26 @@ h2 {
 }
 
 .portfolio-card__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
+  position: static;
+  width: 100%;
+  background: var(--bg-card);
+  line-height: 0;
 }
 
 .portfolio-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
   display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .portfolio-card__body {
+  position: static;
   display: flex;
   flex: 1;
   flex-direction: column;
   padding: 24px;
+  background: none;
 }
 
 .portfolio-card__body h3 {
@@ -572,19 +575,19 @@ h2 {
 .portfolio-card__roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin: 12px 0 18px;
   padding: 0;
   list-style: none;
 }
 
 .portfolio-card__roles li {
-  padding: 5px 10px;
+  padding: 4px 9px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
   background: rgba(255, 255, 255, 0.025);
-  font-size: 0.78rem;
+  font-size: 12px;
 }
 
 .portfolio-card__review {
@@ -2000,6 +2003,10 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .portfolio-card:hover {
+    transform: none;
   }
 
   *,
