@@ -1,3 +1,18 @@
+const LEAD_ENDPOINT = "https://lepagency-lead-worker.maryanlepak122.workers.dev/lead";
+
+async function sendLead(payload) {
+  try {
+    const response = await fetch(LEAD_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return { ok: response.ok };
+  } catch {
+    return { ok: false };
+  }
+}
+
 document.documentElement.classList.add("js-ready");
 
 const header = document.getElementById("header");
@@ -107,11 +122,26 @@ loadMoreBtn?.addEventListener("click", () => {
 applyPortfolioView();
 
 const TELEGRAM_USER = "MaryanLep";
+const LEAD_SUCCESS_MESSAGE = "Дякую! Заявку отримано, відповім протягом кількох годин";
+
+function showFormError(statusElement, message) {
+  if (!statusElement) return;
+
+  statusElement.replaceChildren(document.createTextNode("Не вдалося надіслати "));
+  const telegramButton = document.createElement("button");
+  telegramButton.className = "btn btn--ghost btn--sm";
+  telegramButton.type = "button";
+  telegramButton.textContent = "Надіслати через Telegram";
+  telegramButton.addEventListener("click", () => {
+    window.open(`https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  });
+  statusElement.append(telegramButton);
+}
 
 const form = document.getElementById("contact-form");
 const status = document.getElementById("form-status");
 
-form?.addEventListener("submit", (event) => {
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!form.reportValidity()) {
@@ -126,9 +156,32 @@ form?.addEventListener("submit", (event) => {
     `Повідомлення: ${data.get("message")}`
   ].join("\n");
 
-  window.open(`https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  if (status) status.textContent = "Відкриється Telegram, залишиться натиснути «Надіслати».";
-  form.reset();
+  const submitButton = form.querySelector('[type="submit"]');
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Надсилаю…";
+  if (status) status.textContent = "";
+
+  try {
+    const result = await sendLead({
+      name: data.get("name"),
+      email: data.get("email"),
+      message: data.get("message"),
+      source: "contact-form",
+      page: location.href,
+      website: data.get("website")
+    });
+
+    if (result.ok) {
+      form.reset();
+      if (status) status.textContent = LEAD_SUCCESS_MESSAGE;
+    } else {
+      showFormError(status, text);
+    }
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });
 
 // Modal functionality
@@ -241,8 +294,19 @@ formBudget?.addEventListener("change", () => {
   }
 });
 
-// Handle form submission - redirect to Telegram
-modalForm?.addEventListener("submit", (event) => {
+const modalFormStatus = document.getElementById("modal-form-status");
+const leadToast = document.getElementById("lead-toast");
+let leadToastTimeout;
+
+function showLeadToast(message) {
+  leadToast.textContent = message;
+  leadToast.classList.add("is-visible");
+  window.clearTimeout(leadToastTimeout);
+  leadToastTimeout = window.setTimeout(() => leadToast.classList.remove("is-visible"), 5000);
+}
+
+// Handle form submission
+modalForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!modalForm.reportValidity()) return;
@@ -265,13 +329,38 @@ modalForm?.addEventListener("submit", (event) => {
     `Бюджет: ${budget}`,
     `Опис: ${description}`
   ].join("\n");
-  const telegramUrl = `https://t.me/MaryanLep?text=${encodeURIComponent(message)}`;
+  const submitButton = modalForm.querySelector('[type="submit"]');
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Надсилаю…";
+  if (modalFormStatus) modalFormStatus.textContent = "";
 
-  window.open(telegramUrl, "_blank", "noopener");
-  closeModal(formModal);
-  modalForm.reset();
-  formBudget.value = "";
-  otherBudgetLabel.classList.add("hidden");
+  try {
+    const result = await sendLead({
+      name,
+      contact: telegram,
+      siteType: websiteType,
+      budget,
+      message: description,
+      source: "modal-form",
+      page: location.href,
+      website: formData.get("website")
+    });
+
+    if (result.ok) {
+      closeModal(formModal);
+      modalForm.reset();
+      formBudget.value = "";
+      formOtherBudget.required = false;
+      otherBudgetLabel.classList.add("hidden");
+      showLeadToast(LEAD_SUCCESS_MESSAGE);
+    } else {
+      showFormError(modalFormStatus, message);
+    }
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });
 
 // Modal open/close functions

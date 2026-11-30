@@ -944,6 +944,45 @@ h2 {
   font-size: 0.9rem;
 }
 
+.form__status .btn {
+  display: block;
+  margin-top: 8px;
+}
+
+.form .honeypot,
+.modal-form .honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+
+.lead-toast {
+  position: fixed;
+  z-index: 10001;
+  left: 50%;
+  bottom: 24px;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--cyan);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.lead-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 /* Modal styles */
 .modal {
   position: fixed;
