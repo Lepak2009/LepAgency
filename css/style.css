@@ -242,7 +242,7 @@ textarea {
 
 .hero__eyebrow__viewport {
   display: block;
-  width: 300px;
+  width: min(300px, calc(100vw - 68px));
   max-width: calc(100vw - 68px);
   overflow: hidden;
 }
@@ -250,8 +250,10 @@ textarea {
 .hero__eyebrow__track {
   display: flex;
   width: max-content;
-  animation: hero-eyebrow-marquee 10s linear infinite;
+  animation: hero-eyebrow-marquee 8s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .hero__eyebrow__track > span {
