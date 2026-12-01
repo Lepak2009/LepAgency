@@ -60,3 +60,7 @@ WordPress, WooCommerce, Кастомна тема, Elementor, ACF, Мульти�
 - Перевірте знімки екрана карток портфоліо та особисте фото.
 - Перевірте посилання, форми Telegram і вигляд сторінки на різних екранах.
 
+## SEO
+
+Після зміни домену оновіть canonical, `og:url`, `og:image`, `sitemap.xml` і `robots.txt`.
+
