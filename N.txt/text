@@ -11,5 +11,5 @@ git push -u origin main# LepAgency
 push:
 
 git add .
-git commit -m "заміна з леп студіо" 
+git commit -m "відгуки" 
 git push
