@@ -195,7 +195,7 @@ mobilePortfolioMedia.addEventListener("change", applyPortfolioView);
 applyPortfolioView();
 
 const TELEGRAM_USER = "MaryanLep";
-const LEAD_SUCCESS_MESSAGE = "Дякую! Заявку отримано, відповім протягом кількох годин";
+const LEAD_SUCCESS_MESSAGE = "Дякуємо! Заявку отримано, відповімо протягом кількох годин";
 
 function showFormError(statusElement, message) {
   if (!statusElement) return;
@@ -232,7 +232,7 @@ form?.addEventListener("submit", async (event) => {
   const submitButton = form.querySelector('[type="submit"]');
   const originalButtonText = submitButton.textContent;
   submitButton.disabled = true;
-  submitButton.textContent = "Надсилаю…";
+  submitButton.textContent = "Надсилаємо…";
   if (status) status.textContent = "";
 
   try {
@@ -294,6 +294,22 @@ const websiteData = {
       "Оплата та доставка",
       "Особистий кабінет",
       "Адмін-панель для керування товарами"
+    ]
+  },
+  bot: {
+    title: "Telegram-бот",
+    description: "Бот для автоматизації продажів, запису клієнтів і підтримки: приймає замовлення, оплату й заявки без участі менеджера.",
+    price: "від $100",
+    term: "від 3 до 10 днів",
+    features: [
+      "Аналіз процесів і сценарій діалогу під ваш бізнес",
+      "Меню, кнопки, FAQ-відповіді, запис на послуги",
+      "Приймання оплат і створення замовлень",
+      "Розсилки, нагадування, промокоди",
+      "Адмін-панель і статистика",
+      "Інтеграції: CRM, Google Sheets, сайт, платіжні системи",
+      "Технології: Python, aiogram 3, PostgreSQL, Redis, Docker",
+      "Розгортання на сервері, 14 днів безкоштовних правок після запуску"
     ]
   }
 };
@@ -398,14 +414,14 @@ modalForm?.addEventListener("submit", async (event) => {
   const message = [
     `Ім’я: ${name}`,
     `Контакт: ${telegram}`,
-    `Тип сайту: ${websiteType}`,
+    `Тип проєкту: ${websiteType}`,
     `Бюджет: ${budget}`,
     `Опис: ${description}`
   ].join("\n");
   const submitButton = modalForm.querySelector('[type="submit"]');
   const originalButtonText = submitButton.textContent;
   submitButton.disabled = true;
-  submitButton.textContent = "Надсилаю…";
+  submitButton.textContent = "Надсилаємо…";
   if (modalFormStatus) modalFormStatus.textContent = "";
 
   try {

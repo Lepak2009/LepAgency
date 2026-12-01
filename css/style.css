@@ -118,7 +118,7 @@ textarea {
   font-weight: 700;
 }
 .logo_mein img {
-  height: 50px;
+  height: 70px;
   width: 100%;
 }
 .logo__mark {
@@ -738,7 +738,7 @@ h2 {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -1307,6 +1307,7 @@ h2 {
 .pricing-grid .reveal:nth-child(1) { animation-delay: 0.08s; }
 .pricing-grid .reveal:nth-child(2) { animation-delay: 0.18s; }
 .pricing-grid .reveal:nth-child(3) { animation-delay: 0.28s; }
+.pricing-grid .reveal:nth-child(4) { animation-delay: 0.38s; }
 
 @keyframes rise {
   to {
@@ -1557,9 +1558,15 @@ h2 {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 20px;
+}
+
+@media (min-width: 981px) and (max-width: 1199px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .price-card {
@@ -1634,6 +1641,16 @@ h2 {
 .price-card__desc {
   margin: 0;
   min-height: 4.8em;
+}
+
+@media (min-width: 1200px) {
+  .price-card h3 {
+    min-height: 2.4em;
+  }
+
+  .price-card__desc {
+    min-height: 9.6em;
+  }
 }
 
 .price {
@@ -1967,7 +1984,7 @@ h2 {
     top: 28px;
     right: auto;
     bottom: 28px;
-    left: 27px;
+    left: 55px;
     width: 2px;
     height: auto;
     transform: scaleY(0);
