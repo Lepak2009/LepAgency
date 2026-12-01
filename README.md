@@ -29,9 +29,8 @@ Residence Estate та MVP Logistics. Перша картка у списку `in
 `data-extra="true"`. Змінюйте ліміт у такому самому порядку карток і атрибутах.
 
 Поточний десктопний порядок починається з Residence Estate, MVP Logistics,
-The One, Vesnianka, після них — Strum, Vertical, Shevchuk Education, Tibarvy,
-Mocko, Cupage, KM Design Lab, Kokos Interiors, LV Interiors, Lightset, Agni,
-Maryline, Szkocka і Emily Resort.
+The One, Vesnianka, після них — Strum, Shevchuk Education, Mocko, Cupage,
+KM Design Lab, Kokos Interiors, LV Interiors, Lightset, Agni, Maryline і Szkocka.
 
 Ролі редагуються всередині `<ul class="portfolio-card__roles">` кожної картки.
 Використовуйте лише короткі пункти: UI/UX дизайн, Верстка, Адаптив, Анімації,

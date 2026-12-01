@@ -95,6 +95,52 @@ const portfolioCounter = document.getElementById("portfolio-counter");
 const portfolioSection = document.getElementById("portfolio");
 const mobilePortfolioMedia = window.matchMedia("(max-width: 768px)");
 const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const countObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      observer.unobserve(entry.target);
+      const count = entry.target;
+      const target = Number(count.dataset.count);
+      if (reducedMotionMedia.matches) {
+        count.textContent = String(target);
+        return;
+      }
+
+      const duration = 1400;
+      let startTime = null;
+      const animateCount = (timestamp) => {
+        if (startTime === null) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const easedProgress = 1 - (1 - progress) ** 3;
+        count.textContent = String(Math.round(target * easedProgress));
+
+        if (progress < 1) requestAnimationFrame(animateCount);
+      };
+
+      requestAnimationFrame(animateCount);
+    });
+  },
+  { threshold: 0.4 }
+);
+
+document.querySelectorAll(".count").forEach((count) => {
+  if (count.dataset.countFrom === "portfolio") {
+    const portfolioCount = document.querySelectorAll(".portfolio-grid .portfolio-card").length;
+    count.dataset.count = String(portfolioCount);
+  }
+
+  if (reducedMotionMedia.matches) {
+    count.textContent = count.dataset.count;
+    return;
+  }
+
+  count.textContent = "0";
+  countObserver.observe(count);
+});
+
 let activeFilter = "all";
 let isExpanded = false;
 
