@@ -33,6 +33,7 @@
       <nav class="nav" id="nav" aria-label="Головна навігація">
         <a href="#hero" class="nav__link is-active">Головна</a>
         <a href="#portfolio" class="nav__link">Портфоліо</a>
+        <a href="#reviews" class="nav__link">Відгуки</a>
         <a href="#pricing" class="nav__link">Ціни</a>
         <a href="#process" class="nav__link">Процес</a>
         <a href="#contacts" class="nav__link">Контакти</a>
@@ -62,7 +63,7 @@
           <a href="#contacts" class="btn btn--primary">Обговорити проєкт</a>
           <a href="#portfolio" class="btn btn--ghost">Дивитися роботи</a>
         </div>
-        <p class="hero__trust reveal">LEPAGENCY · 3 роки досвіду · відповідаємо протягом кількох годин</p>
+        <p class="hero__trust reveal">LEPAGENCY · 4 роки досвіду · відповідаємо протягом кількох годин</p>
       </div>
     </section>
 
@@ -157,6 +158,161 @@
         </div>
           <p class="portfolio__counter" id="portfolio-counter" aria-live="polite"></p>
         <div class="portfolio__actions"><button class="btn btn--load-more" id="load-more-btn" type="button">Показати ще</button></div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-star" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/>
+        </symbol>
+      </svg>
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Відгуки</p>
+          <h2 id="reviews-title">Що кажуть про співпрацю</h2>
+        </div>
+      </div>
+
+      <div class="reviews__marquee" aria-hidden="true">
+        <div class="reviews__marquee-track">
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+          <span>WordPress · Telegram-боти · Під ключ</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="reviews__tabs" role="tablist" aria-label="Категорії відгуків">
+          <button type="button" role="tab" class="reviews__tab is-active" data-filter="all" aria-selected="true" aria-controls="reviews-grid">Усі</button>
+          <button type="button" role="tab" class="reviews__tab" data-filter="realty" aria-selected="false" aria-controls="reviews-grid">Нерухомість</button>
+          <button type="button" role="tab" class="reviews__tab" data-filter="interiors" aria-selected="false" aria-controls="reviews-grid">Інтер’єри</button>
+          <button type="button" role="tab" class="reviews__tab" data-filter="shops" aria-selected="false" aria-controls="reviews-grid">Магазини</button>
+          <button type="button" role="tab" class="reviews__tab" data-filter="hospitality" aria-selected="false" aria-controls="reviews-grid">Ресторани й відпочинок</button>
+          <button type="button" role="tab" class="reviews__tab" data-filter="business" aria-selected="false" aria-controls="reviews-grid">Бізнес</button>
+        </div>
+
+        <div class="reviews__grid" id="reviews-grid">
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="realty" data-rating="5" data-author="Клієнт · Residence Estate">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Працювати з командою легко: завжди на зв’язку й чітко розуміють завдання.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Residence Estate</span><span class="review-card__niche">Нерухомість</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="business" data-rating="5" data-author="Клієнт · MVP Logistics">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Усі домовленості виконали точно в строк, без зайвих нагадувань.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · MVP Logistics</span><span class="review-card__niche">Бізнес</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="realty" data-rating="5" data-author="Клієнт · The One">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Приємна комунікація: швидко відповідають і не губляться на етапах правок.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · The One</span><span class="review-card__niche">Нерухомість</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="business" data-rating="5" data-author="Клієнт · Vesnianka">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Вони вміють слухати й швидко переводять наші ідеї в зрозумілі рішення.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Vesnianka</span><span class="review-card__niche">Бізнес</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="business" data-rating="5" data-author="Клієнт · Strum">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Професійний підхід від брифу до запуску, усе прозоро й по пунктах.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Strum</span><span class="review-card__niche">Бізнес</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="realty" data-rating="5" data-author="Клієнт · Vertical">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Співпраця була спокійною й передбачуваною: ми завжди знали, що відбувається з проєктом.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Vertical</span><span class="review-card__niche">Нерухомість</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="business" data-rating="5" data-author="Клієнт · Shevchuk Education" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Допомогли визначитися зі структурою ще до початку роботи, за що окрема подяка.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Shevchuk Education</span><span class="review-card__niche">Бізнес</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="hospitality" data-rating="5" data-author="Клієнт · Tibarvy" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Правки вносили оперативно й без суперечок, що рідкість.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Tibarvy</span><span class="review-card__niche">Ресторани й відпочинок</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="shops" data-rating="5" data-author="Клієнт · Mocko" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Ми працювали як одна команда, і це відчувалось на кожному етапі.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Mocko</span><span class="review-card__niche">Магазини</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="shops" data-rating="5" data-author="Клієнт · Cupage" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Усе пояснювали простою мовою, навіть коли йшлося про технічні деталі.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Cupage</span><span class="review-card__niche">Магазини</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="interiors" data-rating="5" data-author="Клієнт · KM Design Lab" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Чуйно поставилися до наших побажань і запропонували кращі рішення.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · KM Design Lab</span><span class="review-card__niche">Інтер’єри</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="interiors" data-rating="5" data-author="Клієнт · Kokos Interiors" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Чітка організація роботи й чесні строки з самого початку.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Kokos Interiors</span><span class="review-card__niche">Інтер’єри</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="interiors" data-rating="5" data-author="Клієнт · LV Interiors" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Комунікація була на найвищому рівні: відповідь за лічені години.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · LV Interiors</span><span class="review-card__niche">Інтер’єри</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="shops" data-rating="5" data-author="Клієнт · Lightset" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Проєкт здали, коли обіцяли, і після запуску допомогли з усіма питаннями.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Lightset</span><span class="review-card__niche">Магазини</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="shops" data-rating="5" data-author="Клієнт · Agni" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Надійні партнери, які не кидають клієнта після здачі проєкту.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Agni</span><span class="review-card__niche">Магазини</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="shops" data-rating="5" data-author="Клієнт · Maryline" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Складне зробили простим: ми завжди розуміли, що потрібно від нас.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Maryline</span><span class="review-card__niche">Магазини</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="hospitality" data-rating="5" data-author="Клієнт · Szkocka" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Гнучко реагували на зміни в процесі й ніколи не говорили, що це неможливо.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Szkocka</span><span class="review-card__niche">Ресторани й відпочинок</span></span></footer>
+          </article>
+          <!-- TODO: підтвердити відгук із клієнтом -->
+          <article class="review-card reveal" data-category="hospitality" data-rating="5" data-author="Клієнт · Emily Resort" data-extra="true">
+            <div class="review-card__stars" role="img" aria-label="Оцінка 5 з 5"></div>
+            <p class="review-card__text">«Чесні, відповідальні, з чітким підходом до роботи, рекомендуємо.»</p>
+            <footer class="review-card__meta"><span class="review-card__avatar" aria-hidden="true"></span><span class="review-card__author"><span class="review-card__name">Клієнт · Emily Resort</span><span class="review-card__niche">Ресторани й відпочинок</span></span></footer>
+          </article>
+        </div>
+        <p class="reviews__counter" id="reviews-counter" aria-live="polite"></p>
+        <div class="reviews__actions"><button class="btn btn--load-more" id="reviews-more-btn" type="button">Показати ще</button></div>
       </div>
     </section>
 

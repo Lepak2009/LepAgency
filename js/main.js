@@ -194,6 +194,182 @@ mobilePortfolioMedia.addEventListener("change", applyPortfolioView);
 
 applyPortfolioView();
 
+const reviewTabs = document.querySelectorAll(".reviews__tab");
+const reviewCards = document.querySelectorAll(".reviews__grid .review-card");
+const reviewsGrid = document.getElementById("reviews-grid");
+const reviewsSection = document.getElementById("reviews");
+const reviewsCounter = document.getElementById("reviews-counter");
+const reviewsMoreButton = document.getElementById("reviews-more-btn");
+const mobileReviewsMedia = window.matchMedia("(max-width: 768px)");
+const svgNamespace = "http://www.w3.org/2000/svg";
+let reviewsExpanded = false;
+let activeReviewFilter = "all";
+let reviewsCounterFrame = 0;
+
+function createReviewStarIcon(className) {
+  const icon = document.createElementNS(svgNamespace, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  if (className) icon.classList.add(className);
+
+  const use = document.createElementNS(svgNamespace, "use");
+  use.setAttribute("href", "#icon-star");
+  icon.append(use);
+  return icon;
+}
+
+reviewCards.forEach((card) => {
+  const stars = card.querySelector(".review-card__stars");
+  const author = card.dataset.author || "";
+  const clientPrefix = "Клієнт ·";
+  const significantAuthor = author.startsWith(clientPrefix)
+    ? author.slice(clientPrefix.length).trim()
+    : author.trim();
+  const initial = [...significantAuthor][0] || "";
+  const requestedRating = Number(card.dataset.rating || 5);
+  const rating = Number.isFinite(requestedRating)
+    ? Math.round(Math.min(5, Math.max(0, requestedRating)) * 2) / 2
+    : 0;
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating - fullStars >= 0.5;
+
+  card.querySelector(".review-card__avatar").textContent = initial.toLocaleUpperCase("uk-UA");
+  card.querySelector(".review-card__name").textContent = author;
+  stars.setAttribute("aria-label", `Оцінка ${rating} з 5`);
+  for (let index = 0; index < 5; index += 1) {
+    const star = document.createElement("span");
+    star.className = "review-card__star";
+
+    if (index < fullStars) {
+      star.classList.add("is-filled");
+      star.append(createReviewStarIcon());
+    } else if (index === fullStars && hasHalfStar) {
+      star.classList.add("is-half");
+      star.append(createReviewStarIcon(), createReviewStarIcon("review-card__star-fill"));
+    } else {
+      star.classList.add("is-empty");
+      star.append(createReviewStarIcon());
+    }
+
+    stars.append(star);
+  }
+});
+
+reviewCards.forEach((card) => {
+  card.addEventListener("animationend", (event) => {
+    if (event.target === card && event.animationName === "review-card-enter") {
+      card.classList.remove("is-entering");
+    }
+  });
+});
+
+function updateReviewsCounter() {
+  if (!mobileReviewsMedia.matches || !reviewsGrid || !reviewsCounter) return;
+
+  const visibleCards = [...reviewCards].filter((card) => !card.classList.contains("is-hidden"));
+  if (!visibleCards.length) {
+    reviewsCounter.textContent = "";
+    return;
+  }
+
+  const gridCenter = reviewsGrid.getBoundingClientRect().left + reviewsGrid.clientWidth / 2;
+  let closestIndex = 0;
+  let closestDistance = Infinity;
+
+  visibleCards.forEach((card, index) => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - gridCenter);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  reviewsCounter.textContent = `${closestIndex + 1} / ${visibleCards.length}`;
+}
+
+function queueReviewsCounterUpdate() {
+  if (reviewsCounterFrame) cancelAnimationFrame(reviewsCounterFrame);
+  reviewsCounterFrame = requestAnimationFrame(() => {
+    reviewsCounterFrame = 0;
+    updateReviewsCounter();
+  });
+}
+
+function scrollReviewsToStartIfAboveView() {
+  if (!reviewsSection) return;
+  const sectionTop = reviewsSection.getBoundingClientRect().top;
+  const headerBottom = header?.offsetHeight || 0;
+  if (sectionTop < headerBottom) {
+    window.scrollTo({
+      top: window.scrollY + sectionTop - headerBottom,
+      behavior: reducedMotionMedia.matches ? "auto" : "smooth"
+    });
+  }
+}
+
+function applyReviewsView() {
+  reviewCards.forEach((card) => {
+    const matches = activeReviewFilter === "all" || card.dataset.category === activeReviewFilter;
+    const isExtra = card.dataset.extra === "true";
+    const show = matches && (
+      mobileReviewsMedia.matches ||
+      reviewsExpanded ||
+      activeReviewFilter !== "all" ||
+      !isExtra
+    );
+    const wasHidden = card.classList.contains("is-hidden");
+    card.classList.toggle("is-hidden", !show);
+
+    if (show && wasHidden) {
+      card.classList.add("is-visible");
+      if (!mobileReviewsMedia.matches && !reducedMotionMedia.matches) {
+        card.classList.remove("is-entering");
+        void card.offsetWidth;
+        card.classList.add("is-entering");
+      }
+    }
+  });
+
+  if (reviewsMoreButton) {
+    const hasExtraCards = [...reviewCards].some((card) => card.dataset.extra === "true");
+    const showMoreButton = activeReviewFilter === "all" && !mobileReviewsMedia.matches && hasExtraCards;
+    reviewsMoreButton.parentElement.classList.toggle("is-hidden", !showMoreButton);
+    reviewsMoreButton.textContent = reviewsExpanded ? "Сховати" : "Показати ще";
+  }
+
+  if (mobileReviewsMedia.matches) {
+    reviewsGrid?.scrollTo({ left: 0 });
+  }
+  queueReviewsCounterUpdate();
+}
+
+reviewTabs.forEach((button) => {
+  button.addEventListener("click", () => {
+    reviewTabs.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("is-active", isActive);
+      item.setAttribute("aria-selected", String(isActive));
+    });
+
+    activeReviewFilter = button.dataset.filter;
+    reviewsExpanded = false;
+    applyReviewsView();
+  });
+});
+
+reviewsMoreButton?.addEventListener("click", () => {
+  reviewsExpanded = !reviewsExpanded;
+  applyReviewsView();
+  if (!reviewsExpanded) {
+    requestAnimationFrame(scrollReviewsToStartIfAboveView);
+  }
+});
+
+reviewsGrid?.addEventListener("scroll", queueReviewsCounterUpdate, { passive: true });
+mobileReviewsMedia.addEventListener("change", applyReviewsView);
+applyReviewsView();
+
 const TELEGRAM_USER = "MaryanLep";
 const LEAD_SUCCESS_MESSAGE = "Дякуємо! Заявку отримано, відповімо протягом кількох годин";
 
